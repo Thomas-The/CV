@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Portfolio</title>
+<meta name="claude:search" content="Persönliche Portfolio-Website eines Wirtschaftsinformatik-Studenten im Neo-Swiss-Stil. Besucher sehen Projekte, Werdegang, Kenntnisse als Balken und einen kurzen Über-mich-Teil. Strenges Raster, große fette Groteskschrift, viel Weißraum und dunkler Sternenhimmel mit Lavendel und Eisblau, leuchtendem Halo-Ring und Diagramm-Motiv, ähnlich einem Schweizer Typografie-Plakat.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#070a1c;--ink:#ecebff;--mute:#a3a6c8;--line:#ecebff;--soft:#10142e;--red:#8f8cff;--blue:#8f8cff;--sky:#1a2050;--grad:linear-gradient(120deg,#8f8cff 0%,#b8a9ff 45%,#7fd4ff 100%)}
+
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Inter Tight",system-ui,-apple-system,"Helvetica Neue",Arial,sans-serif;overflow-x:clip}
+a{color:inherit}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+.g{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px)}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:2px solid var(--line)}
+header .g{align-items:center;min-height:60px}
+.logo{grid-column:span 4;font-weight:800;text-decoration:none;letter-spacing:-.01em;display:flex;gap:10px;align-items:center}
+.dot{width:14px;height:14px;background:var(--grad);border-radius:50%;flex:none}
+nav{grid-column:span 8;display:flex;justify-content:flex-end;gap:clamp(14px,3vw,36px);font-weight:500}
+nav a{text-decoration:none;padding:12px 0}
+nav a:hover,nav a:focus-visible{color:var(--red)}
+a:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.hero{padding:clamp(48px,8vw,104px) 0 clamp(40px,6vw,72px);border-bottom:2px solid var(--line)}
+.hero h1{grid-column:1/-1;margin:0;font-weight:800;font-size:clamp(56px,13vw,176px);line-height:.88;letter-spacing:-.045em}
+.hero h1 span{display:block}
+.intro{grid-column:1/span 6;margin-top:clamp(28px,4vw,48px);font-size:clamp(20px,2.2vw,26px);line-height:1.3;font-weight:500;max-width:30ch}
+.facts{grid-column:8/-1;margin-top:clamp(28px,4vw,48px);border-top:2px solid var(--line)}
+.facts div{display:grid;grid-template-columns:8em 1fr;gap:12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.facts dt{color:var(--mute)}.facts dd{margin:0;font-weight:500}
+.status{display:inline-flex;align-items:center;gap:8px}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:var(--red)}
+.art{grid-column:1/-1;margin-top:clamp(40px,6vw,72px);display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(12px,2vw,24px);height:clamp(120px,18vw,220px)}
+.art i{display:block}
+.art{display:block;height:clamp(160px,22vw,260px)}.art svg{width:100%;height:100%;display:block}
+.hero{background:radial-gradient(60% 80% at 85% 15%,#1a2050 0,transparent 70%),radial-gradient(50% 60% at 10% 100%,#251c4e 0,transparent 70%)}
+.cta{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border:2px solid var(--line);text-decoration:none;font-weight:700}
+.btn.p{background:var(--ink);color:var(--bg)}
+.btn:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+section{padding:clamp(56px,8vw,104px) 0;border-bottom:2px solid var(--line)}
+h2{grid-column:1/span 4;margin:0 0 32px;font-size:clamp(36px,5vw,52px);line-height:1.05;letter-spacing:-.03em;font-weight:800}
+.lead{grid-column:5/-1;margin:0 0 32px;color:var(--mute);max-width:52ch;align-self:end}
+.list{grid-column:1/-1;border-top:2px solid var(--line)}
+.p{text-decoration:none}
+.row{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:clamp(12px,2vw,24px);padding:28px 0;border-bottom:1px solid var(--line);align-items:start}
+.row .yr{grid-column:span 1;color:var(--mute);font-variant-numeric:tabular-nums;padding-top:6px}
+.row h3{grid-column:span 5;margin:0;font-size:clamp(24px,2.6vw,32px);line-height:1.1;letter-spacing:-.02em;font-weight:700}
+.row h3 small{display:block;font-size:15px;font-weight:500;color:var(--mute);letter-spacing:0;margin-top:6px}
+.row p{grid-column:span 4;margin:0;max-width:44ch}
+.row .meta{grid-column:span 3;display:flex;flex-direction:column;gap:10px;align-items:flex-start}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tags span{font-size:14px;padding:3px 9px;background:var(--sky)}
+.badge{font-size:14px;font-weight:700}
+.badge.live{color:var(--red)}
+.row a.gh{font-size:15px;font-weight:700;text-decoration:none;border-bottom:2px solid var(--red);padding:4px 0}
+.row:hover h3{color:var(--red)}
+.about .txt{grid-column:5/span 5;font-size:clamp(19px,1.8vw,22px);line-height:1.45}
+.about .txt p{margin:0 0 1em}
+.cv{grid-column:5/-1;border-top:2px solid var(--line)}.cv>div{display:grid;grid-template-columns:9em 1fr;gap:16px;padding:18px 0;border-bottom:1px solid var(--line)}.cv span{color:var(--mute);font-variant-numeric:tabular-nums}.cv b{display:block;font-size:20px;letter-spacing:-.01em}.cv p{margin:4px 0 0;color:var(--mute)}.cv-h{grid-column:1/span 4;margin:0;font-size:22px;font-weight:700;padding-top:18px}.cvb{display:contents}.cvb+.cvb .cv-h,.cvb+.cvb .cv{margin-top:48px}
+.bars{grid-column:5/-1;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px clamp(12px,2vw,24px);margin:8px 0 32px}.bars div{font-weight:500}.bars i{display:block;height:6px;background:var(--sky);margin-top:6px}.bars i b{display:block;height:100%;background:var(--grad);border-radius:3px}.bars i{border-radius:3px}
+.about .side{grid-column:5/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin-top:24px;border-top:2px solid var(--line);padding-top:20px}
+.side h4{margin:0 0 10px;font-size:15px;color:var(--mute);font-weight:500}
+.side ul{list-style:none;margin:0;padding:0;font-weight:500;line-height:1.8}
+.contact h2{grid-column:1/span 8;font-size:clamp(44px,8vw,104px);line-height:.95;letter-spacing:-.045em}
+.contact{background:var(--grad);color:#fff;border-bottom:0}.contact h2 em{font-style:normal;color:#fff;text-decoration:underline;text-decoration-thickness:.08em;text-underline-offset:.12em}.contact .btn{border-color:#fff;color:#fff}.contact .btn.p{background:#fff;color:#8f8cff}.contact .btn:hover{background:#fff;border-color:#fff;color:#8f8cff}
+.links{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:12px}
+.mail{grid-column:1/-1;margin-top:20px;color:var(--mute)}
+footer{padding:28px 0;font-size:14px;color:var(--mute)}
+footer .g{row-gap:8px}
+footer span:first-child{grid-column:span 6}footer span:last-child{grid-column:span 6;text-align:right}
+.note{font-size:13px;color:var(--mute)}
+@media(max-width:860px){
+ .intro,.facts{grid-column:1/-1}
+ h2,.lead{grid-column:1/-1}
+ .row .yr{grid-column:1/-1;padding:0 0 6px}
+ .row h3{grid-column:1/-1;margin-bottom:12px}
+ .row p{grid-column:1/span 7}
+ .row .meta{grid-column:8/-1}
+ .about .txt,.about .side,.cv,.cv-h,.bars{grid-column:1/-1}
+ .contact h2{grid-column:1/-1}
+}
+@media(max-width:600px){
+ .logo{grid-column:1/-1}nav{grid-column:1/-1;justify-content:flex-start;margin-top:-8px}
+ header .g{padding:8px 0 0}
+ .row p,.row .meta{grid-column:1/-1}.row .meta{margin-top:14px}
+ .about .side,.bars{grid-template-columns:1fr}.cv>div{grid-template-columns:1fr;gap:4px}
+ .facts div{grid-template-columns:6.5em 1fr}
+ footer span:first-child,footer span:last-child{grid-column:1/-1;text-align:left}
+}
+
+.hero{background:linear-gradient(135deg,#1a2050 0%,#070a1c 35%,#251c4e 100%)}
+header{background:rgba(7,10,28,.82);backdrop-filter:blur(8px);border-bottom:0;box-shadow:0 2px 0 0 transparent}
+header::after{content:"";position:absolute;left:0;right:0;bottom:0;height:3px;background:var(--grad)}
+#projekte{background:#070a1c}
+#werdegang{background:linear-gradient(180deg,#120f2e,#17123a)}
+#ueber{background:linear-gradient(180deg,#11163a,#141a44)}
+section,.hero{border-bottom:0}
+.row{border-bottom-color:#2a2f5c}.list,.cv,.facts,.about .side{border-top-color:#8f8cff}
+.row .yr{color:#7fd4ff;font-weight:700}
+.row .badge{color:#7fd4ff}
+.tags span{border-radius:4px}.row:nth-child(3n+2) .tags span{background:#251c4e}.row:nth-child(3n) .tags span{background:#1a2050}
+.cv span{color:#8f8cff;font-weight:600}
+.cv-h{color:#8f8cff}
+h2{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.08em}
+.contact h2{color:#fff;background:none}
+.btn.p{background:var(--grad);border-color:transparent;color:#fff}
+.side h4{color:#8f8cff}
+.links{gap:28px}.links a{color:#fff;font-weight:700;font-size:20px;text-decoration:none;border-bottom:2px solid rgba(255,255,255,.6);padding:6px 0}.links a:hover{border-color:#fff}
+.mini{grid-column:2/-1;margin-top:28px;padding:20px;background:linear-gradient(135deg,#11163a,#251c4e);border-radius:6px}
+.mini h4{margin:0 0 14px;font-size:15px;font-weight:600}
+.mini div{display:grid;grid-template-columns:7.5em minmax(0,1fr) 4.5em;gap:10px;align-items:center;font-size:14px;padding:3px 0}
+.mini i{display:block;height:10px;background:rgba(143,140,255,.15);border-radius:3px}.mini b{display:block;height:100%;background:#6f78d8;border-radius:3px}
+.mini .hi b{background:var(--grad)}.mini .hi span{font-weight:700}.mini em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums;color:var(--mute)}
+@media(max-width:860px){.mini{grid-column:1/-1}}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.7;background:radial-gradient(1px 1px at 20px 30px,#fff,transparent),radial-gradient(1px 1px at 90px 120px,#cfd2ff,transparent),radial-gradient(1.5px 1.5px at 160px 60px,#fff,transparent),radial-gradient(1px 1px at 230px 180px,#bfe8ff,transparent),radial-gradient(1px 1px at 60px 210px,#fff,transparent) 0 0/260px 240px}
+main,footer,header{position:relative;z-index:1}header{z-index:5}
+.hero{position:relative;overflow:hidden;background:radial-gradient(60% 70% at 78% 25%,rgba(143,140,255,.35),transparent 70%),radial-gradient(45% 60% at 5% 100%,rgba(127,212,255,.18),transparent 70%)}
+.halo{position:absolute;right:-6%;top:6%;width:min(720px,70vw);aspect-ratio:2.6;border:6px solid #fff;border-radius:50%;transform:rotate(-24deg);box-shadow:0 0 18px 4px rgba(255,255,255,.75),0 0 60px 14px rgba(160,150,255,.55),inset 0 0 22px 4px rgba(180,170,255,.6);opacity:.9;pointer-events:none}
+.hero .w{position:relative}
+.art svg{filter:drop-shadow(0 0 10px rgba(160,170,255,.55))}
+h1{text-shadow:0 0 40px rgba(170,160,255,.45)}
+.contact{background:radial-gradient(70% 120% at 80% 0%,rgba(143,140,255,.45),transparent 70%),radial-gradient(60% 100% at 0% 100%,rgba(127,212,255,.3),transparent 70%),#0b0f2a}
+#projekte{background:transparent}
+.tags span{color:#dcdcff}
+::selection{background:#7fd4ff;color:#070a1c}
+.contact .mail{grid-column:1/-1;margin:18px 0 0;color:#c9ccf0}
+</style>
+</head>
+<body>
+<header><div class="w g">
+ <a class="logo" href="#top"><span class="dot"></span>Thomas The</a>
+ <nav><a href="#projekte">Projekte</a><a href="#werdegang">Werdegang</a><a href="#ueber">Über mich</a><a href="#kontakt">Kontakt</a></nav>
+</div></header>
+
+<main id="top">
+<div class="hero"><div class="halo" aria-hidden="true"></div><div class="w g">
+ <h1><span>Thomas</span><span>The</span></h1>
+ <p class="intro">Ich studiere Wirtschaftsinformatik und mache aus Daten Antworten: mit SQL, Python, R und Tableau.</p>
+ <dl class="facts">
+  <div><dt>Studium</dt><dd>Wirtschaftsinformatik, seit 10/2024</dd></div>
+  <div><dt>Hochschule</dt><dd>Hochschule Esslingen</dd></div>
+  <div><dt>Fokus</dt><dd>Datenanalyse und Visualisierung</dd></div>
+  <div><dt>Zertifikat</dt><dd>Google Data Analytics</dd></div>
+ </dl>
+ <div class="art" aria-hidden="true"><svg viewBox="0 0 1200 260" preserveAspectRatio="none">
+  <defs><linearGradient id="ga" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#b8a9ff" stop-opacity=".45"/><stop offset="1" stop-color="#7fd4ff" stop-opacity="0"/></linearGradient>
+  <linearGradient id="gb" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#7fd4ff"/><stop offset="1" stop-color="#8f8cff"/></linearGradient>
+  <linearGradient id="gl" x1="0" x2="1"><stop offset="0" stop-color="#8f8cff"/><stop offset="1" stop-color="#7fd4ff"/></linearGradient></defs>
+  <g stroke="#ecebff" stroke-opacity=".12" vector-effect="non-scaling-stroke"><path d="M0 65H1200M0 130H1200M0 195H1200" vector-effect="non-scaling-stroke"/></g>
+  <g fill="url(#gb)" opacity=".9" id="bs"></g>
+  <path d="M0 210 C120 200 180 150 300 160 S480 120 600 110 S780 140 900 80 S1080 40 1200 30 V260 H0Z" fill="url(#ga)"/>
+  <path d="M0 210 C120 200 180 150 300 160 S480 120 600 110 S780 140 900 80 S1080 40 1200 30" fill="none" stroke="url(#gl)" stroke-width="3" vector-effect="non-scaling-stroke"/>
+  <path d="M0 259H1200" stroke="#ecebff" stroke-width="2" vector-effect="non-scaling-stroke"/>
+ </svg></div>
+
+
+</div></div>
+
+<section id="projekte"><div class="w g">
+ <h2>Projekte</h2>
+ <p class="lead">Projekte aus Studium, Weiterbildung und Freizeit, von der Datenanalyse bis zur Hardware.</p>
+ <div class="list" id="list"></div>
+</div></section>
+
+<section id="werdegang"><div class="w g">
+ <h2>Werdegang</h2>
+ <p class="lead">Studium, Jobs und Weiterbildung im Überblick.</p>
+ <div class="cvb"><h3 class="cv-h">Erfahrung</h3><div class="cv">
+  <div><span>seit 07/2026</span><div><b>Rennleitung</b><p>7L Motodrom, Wernau (Neckar). Leitung des Rennbetriebs, Koordination der Abläufe, Betreuung und Einweisung der Kunden.</p></div></div>
+  <div><span>10/2025 – 02/2026</span><div><b>Mathe-Tutor</b><p>Hochschule Esslingen. Unterstützung von Studierenden im Modul Mathe 2 (Differenzengleichungen und -systeme).</p></div></div>
+ </div></div>
+ <div class="cvb"><h3 class="cv-h">Bildung</h3><div class="cv">
+  <div><span>seit 10/2024</span><div><b>Studium Wirtschaftsinformatik</b><p>Hochschule Esslingen</p></div></div>
+  <div><span>Online</span><div><b>Google Data Analytics Professional Certificate</b><p>Coursera, 6 Monate. Datenaufbereitung, Analyse mit SQL und R, Visualisierung mit Tableau.</p></div></div>
+  <div><span>09/2021 – 07/2024</span><div><b>Abitur</b><p>Werner-Siemens-Schule, Technisches Gymnasium, Stuttgart</p></div></div>
+ </div></div>
+</div></section>
+
+<section id="ueber" class="about"><div class="w g">
+ <h2>Über mich</h2>
+ <div class="txt">
+  <p>Hi, ich bin Thomas. Ich will wissen, was hinter den Zahlen steckt, und am meisten reizt mich der Moment, in dem aus Rohdaten eine klare Antwort wird.</p>
+  <p>Wenn der Laptop zu ist, fahre ich selbst Rennen, stehe an der Tischtennisplatte oder spiele im Orchester.</p>
+ </div>
+ <div class="bars" id="bars"></div>
+ <div class="side">
+  <div><h4>Sprachen</h4><ul><li>Deutsch, Muttersprache</li><li>Englisch, verhandlungssicher</li></ul></div>
+  <div><h4>Daten</h4><ul><li>SQL, R, Python</li><li>Tableau, Celonis</li></ul></div>
+  <div><h4>Hobbys</h4><ul><li>Tischtennis</li><li>Motorsport</li><li>Orchester</li></ul></div>
+ </div>
+</div></section>
+
+<section id="kontakt" class="contact"><div class="w g">
+ <h2>Lass uns <em>reden.</em></h2>
+ <div class="links">
+  <a href="mailto:thomas.the@gmx.de">E-Mail</a>
+  <a href="https://www.linkedin.com/in/thomas-the/">LinkedIn</a>
+ </div>
+ <p class="mail">thomas.the@gmx.de</p>
+ </div></section>
+</main>
+
+<footer><div class="w g"><span>© 2026 Thomas The</span></div></footer>
+
+<script>
+{
+const P=[
+ {y:"2026",t:"Service-Leads in 12 Märkten",k:"Excel-Analyse · Mercedes-Benz Aftersales",d:"KPI-Vergleich von rund 88.000 Service-Leads aus zwölf internationalen Märkten mit Priorisierung, wo am meisten Werkstattumsatz liegen bleibt.",s:["Excel","KPI-Analyse"],st:"Abgeschlossen",l:"service-leads-analyse.xlsx"},
+ {y:"2026",t:"Verkaufszahlen mit pandas und Machine Learning",k:"Jupyter Notebook",d:"Explorative Analyse eines Datensatzes zu Verkaufszahlen: Daten einlesen und bereinigen, nach Zeitraum und Kategorie aggregieren, Trends herausarbeiten, ein Machine-Learning-Modell auf den Daten trainieren und auswerten und die Ergebnisse direkt im Notebook visualisieren.",s:["Python","pandas","Machine Learning","Jupyter"],st:"Abgeschlossen",l:"verkaufszahlen-analyse.ipynb",lt:"Notebook öffnen"},
+ {y:"",t:"Prozessanalyse mit Celonis",k:"Process Mining",d:"Einen Geschäftsprozess anhand seiner Ereignisdaten rekonstruieren und Engpässe, Schleifen und Abweichungen vom Soll-Prozess sichtbar machen.",s:["Celonis","Process Mining"],st:""},
+ {y:"",t:"DCF77-Funkuhr",k:"Embedded · Arduino Mega 2560",d:"Eine Funkuhr, die das Zeitsignal des Senders DCF77 empfängt, die Bits dekodiert und daraus Uhrzeit und Datum berechnet. Programmiert in C auf einem Arduino Mega 2560.",s:["C","Arduino","DCF77"],st:""},
+ {y:"",t:"Noita-Dashboard",k:"Freizeitprojekt",d:"Ein Dashboard zum Roguelike Noita, das Spieldaten aufbereitet und auf einen Blick vergleichbar macht.",s:["Dashboard","Datenvisualisierung"],st:""}
+];
+document.getElementById('bs').innerHTML=[40,55,48,70,62,85,78,96,90,118,110,135,128,150,160,175,168,190,200,214].map((h,i)=>`<rect x="${i*60+14}" y="${260-h}" width="32" height="${h}" rx="3" opacity="${.25+i*.03}"/>`).join('');
+const B=[["Microsoft Office / Google Workspace",100],["SQL",80],["Tableau",60],["Java und Python",60],["R und Celonis",40],["SAP S/4HANA",40]];
+document.getElementById('bars').innerHTML=B.map(([n,v])=>`<div>${n}<i><b style="width:${v}%"></b></i></div>`).join('');
+document.getElementById('list').innerHTML=P.map(p=>`<article class="row">
+ <h3>${p.t}<small>${p.k}</small></h3>
+ <p>${p.d}</p>${p.m?`<div class="mini"><h4>${p.mt}</h4>${p.m.map(([n,v,h])=>`<div class="${h?'hi':''}"><span>${n}</span><i><b style="width:${v/7644.33}%"></b></i><em>${Math.round(v/1000)} T€</em></div>`).join('')}</div>`:''}
+ <div class="meta"><span class="badge${p.live?' live':''}">${p.st}</span><div class="tags">${p.s.map(x=>`<span>${x}</span>`).join('')}</div>${p.l?`<a class="gh" href="${p.l}" target="_blank" rel="noopener">${p.lt||"Excel-Datei öffnen"}</a>`:''}</div>
+</article>`).join('');
+}
+</script>
+</body>
+</html>
